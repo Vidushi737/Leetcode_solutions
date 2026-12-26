@@ -1,7 +1,7 @@
-
 class Solution {
 public:
     void rotate(vector<int>& nums, int k) {
+
         int n = nums.size();
 
         if(n == 0) return;
@@ -9,20 +9,26 @@ public:
         k = k % n;
 
         vector<int> temp;
+        vector<int> first;
 
-        for(int i = 0; i < n-k; i++)
+        for(int i = n-k; i < n; i++)
         {
             temp.push_back(nums[i]);
         }
 
-        for(int i = 0; i < k; i++)
+        for(int i = 0; i < n-k; i++)
         {
-            nums[i] = nums[n-k+i];
+            first.push_back(nums[i]);
         }
 
-        for(int i = k; i < n; i++)
+        for(int i = 0; i < n-k; i++)
         {
-            nums[i] = temp[i-k];
+            nums[i+k] = first[i];
+        }
+
+        for(int i = 0; i < k; i++)
+        {
+            nums[i] = temp[i];
         }
     }
 };
